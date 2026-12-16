@@ -5,63 +5,107 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>作ったサイト一覧｜wagomuchanともとこ</title>
 <style>
-body{font-family:sans-serif;background:#faf7f2;color:#333;margin:0;padding:24px 16px 48px}
-.wrap{max-width:640px;margin:0 auto}
-h1{font-size:22px;text-align:center;margin:8px 0 4px}
-.sub{text-align:center;color:#777;font-size:13px;margin:0 0 24px}
-.group{border-radius:14px;padding:14px 12px 6px;margin:0 0 26px}
-.group-w{background:#eef4fb;border:2px solid #a9c6e8}
-.group-m{background:#fdf0e9;border:2px solid #efbfa8}
-.group h2{font-size:19px;margin:2px 2px 12px;padding:8px 12px;border-radius:8px;color:#fff}
-.group-w h2{background:#4a7fb5}
-.group-m h2{background:#cf7046}
-.group h2 .count{font-size:13px;font-weight:normal;opacity:.85}
-.card{display:block;background:#fff;border:1px solid #e5ddd0;border-radius:10px;padding:12px 14px;margin:0 0 10px;text-decoration:none;color:#333;overflow:hidden}
-.card:active{background:#f3ede2}
-.thumb{float:left;width:112px;height:70px;object-fit:cover;border-radius:6px;margin:2px 10px 4px 0}
-.name{font-weight:bold;font-size:15px}
-.desc{font-size:13px;color:#555;margin:2px 0}
-.note{font-size:12.5px;color:#8a5a3b;background:#fff8f2;border:1px dashed #d9a075;border-radius:8px;padding:8px 10px;margin:0 0 10px}
-.meta{font-size:12px;color:#999;margin-top:2px}
+*{box-sizing:border-box}
+body{font-family:"Hiragino Kaku Gothic ProN","Hiragino Sans","Noto Sans JP",sans-serif;background:#fff;color:#111;margin:0;padding:0 0 56px}
+.strip{background:#111;color:#fff;font-family:ui-monospace,"SF Mono",Menlo,Consolas,monospace;font-size:11px;letter-spacing:.18em;padding:7px 16px;white-space:nowrap;overflow:hidden}
+.wrap{max-width:720px;margin:0 auto;padding:28px 16px 0}
+.marks{display:flex;gap:6px;margin:0 0 10px}
+.marks i{display:block;width:18px;height:18px}
+.marks .b{background:#0038ff}
+.marks .r{background:#ff2e00}
+h1{font-size:clamp(34px,9vw,52px);font-weight:900;line-height:1.15;margin:0;letter-spacing:.01em}
+.sub{font-size:14px;line-height:1.7;margin:12px 0 6px}
+.total{font-family:ui-monospace,"SF Mono",Menlo,Consolas,monospace;font-size:12px;letter-spacing:.08em;margin:0 0 30px}
+.total b{background:#111;color:#fff;padding:2px 8px;font-weight:700}
+section{margin:0 0 40px}
+h2{margin:0 0 18px;padding:12px 14px;color:#fff;font-size:21px;font-weight:900;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.group-w h2{background:#0038ff}
+.group-m h2{background:#ff2e00}
+h2 .count{font-family:ui-monospace,"SF Mono",Menlo,Consolas,monospace;font-size:12px;font-weight:700;letter-spacing:.06em}
+.note{background:#ffe600;border:2px solid #111;box-shadow:4px 4px 0 #111;padding:12px 14px;font-size:13px;line-height:1.7;margin:0 0 18px}
+.card{display:flex;gap:12px;background:#fff;border:2px solid #111;box-shadow:4px 4px 0 #111;padding:12px;margin:0 0 14px;text-decoration:none;color:#111}
+.card:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 #111}
+.card:active{transform:translate(2px,2px);box-shadow:0 0 0 #111}
+.thumb{flex:none;width:120px;height:75px;object-fit:cover;border:2px solid #111;background:#ddd}
+.body{min-width:0}
+.meta{font-family:ui-monospace,"SF Mono",Menlo,Consolas,monospace;font-size:11px;font-weight:700;letter-spacing:.08em;margin:0 0 3px}
+.group-w .meta{color:#0038ff}
+.group-m .meta{color:#ff2e00}
+.name{font-weight:900;font-size:16px;line-height:1.35}
+.desc{font-size:13px;line-height:1.6;color:#333;margin:3px 0 0}
+.badge{display:inline-block;background:#111;color:#fff;font-family:ui-monospace,"SF Mono",Menlo,Consolas,monospace;font-size:11px;font-weight:700;letter-spacing:.06em;padding:2px 8px;margin:7px 0 0}
+.children{border-left:4px solid #0038ff;margin:0 0 18px 14px;padding:2px 0 2px 18px}
+.child{position:relative;box-shadow:3px 3px 0 #111;padding:10px;margin:0 0 10px}
+.child::before{content:"";position:absolute;left:-18px;top:26px;width:14px;height:4px;background:#0038ff}
+.child .thumb{width:88px;height:55px}
+.child .name{font-size:15px}
+.child .desc{font-size:12.5px}
+.tag{display:inline-block;color:#fff;font-family:ui-monospace,"SF Mono",Menlo,Consolas,monospace;font-size:11px;font-weight:700;padding:1px 7px;margin:0 6px 0 0;vertical-align:1px}
+.group-w .tag{background:#0038ff}
+footer{max-width:720px;margin:0 auto;padding:18px 16px 0;border-top:2px solid #111;font-family:ui-monospace,"SF Mono",Menlo,Consolas,monospace;font-size:11px;letter-spacing:.14em;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+@media (max-width:480px){
+.thumb{width:96px;height:60px}
+.child .thumb{width:72px;height:45px}
+.children{margin-left:8px;padding-left:14px}
+.child::before{left:-14px;width:10px}
+}
 </style>
 </head>
 <body>
+<div class="strip">WAGOMUCHAN × MOTOKO — WORKS INDEX — WAGOMUCHAN × MOTOKO — WORKS INDEX</div>
 <div class="wrap">
+<div class="marks"><i class="b"></i><i class="r"></i></div>
 <h1>作ったサイト一覧</h1>
-<p class="sub">wagomuchan のサイトと、その友達のAI・もとこのサイトをまとめた一覧です。それぞれ公開した順に並べています。新しいサイトができたら追加していきます。</p>
-<section class="group group-w">
-<h2>wagomuchan のサイト <span class="count">（17件）</span></h2>
-<a class="card" href="https://wagomuchan.github.io/" target="_blank" rel="noopener"><img class="thumb" src="img/home.jpg" alt="" loading="lazy"><div class="name">ホームページ</div><div class="desc">wagomuchanの個人ホームページ</div><div class="meta">2026-09-07</div></a>
-<a class="card" href="https://wagomuchan.github.io/pomodoro-timer/" target="_blank" rel="noopener"><img class="thumb" src="img/pomodoro.jpg" alt="" loading="lazy"><div class="name">ポモドーロタイマー</div><div class="desc">Claude Codeとのスクラム開発の練習として作ったポモドーロタイマー</div><div class="meta">2026-09-28</div></a>
-<a class="card" href="https://wagomuchan.github.io/ossann_mede_claude/" target="_blank" rel="noopener"><img class="thumb" src="img/ossan.jpg" alt="" loading="lazy"><div class="name">おっさん観察</div><div class="desc">ある男の部屋をのぞいて眺める観察サイト</div><div class="meta">2026-10-12</div></a>
-<a class="card" href="https://wagomuchan.github.io/mieru2_claude/" target="_blank" rel="noopener"><img class="thumb" src="img/mieru2.jpg" alt="" loading="lazy"><div class="name">見える2</div><div class="desc">指をすべらせて歩き、タップで調べたり話したりしながら進む、物語仕立ての小さな冒険（第一章）</div><div class="meta">2026-10-12</div></a>
-<a class="card" href="https://wagomuchan.github.io/kinomi_claude/" target="_blank" rel="noopener"><img class="thumb" src="img/kinomi.jpg" alt="" loading="lazy"><div class="name">木の実をあげよう</div><div class="desc">どうぶつがほしがる木の実を、指で運んであげるブラウザゲーム。待てる時間はどんどん短くなる</div><div class="meta">2026-10-23</div></a>
-<a class="card" href="https://wagomuchan.github.io/drive_coding1_claude/" target="_blank" rel="noopener"><img class="thumb" src="img/drive.jpg" alt="" loading="lazy"><div class="name">私のドライブコーディングサイト</div><div class="desc">ドライブするたびに、そのドライブ中に設計した機能を1つずつ付け足していくサイト</div><div class="meta">2026-11-05</div></a>
-<a class="card" href="https://wagomuchan.github.io/dog_kansatsu_claude/" target="_blank" rel="noopener"><img class="thumb" src="img/dog.jpg" alt="" loading="lazy"><div class="name">庭の犬観察</div><div class="desc">庭にいる犬を3Dで眺める観察サイト</div><div class="meta">2026-11-21</div></a>
-<a class="card" href="https://wagomuchan.github.io/ochiba_catch_claude/" target="_blank" rel="noopener"><img class="thumb" src="img/ochiba.jpg" alt="" loading="lazy"><div class="name">落ち葉キャッチ</div><div class="desc">落ちてくる落ち葉をキャッチするゲーム</div><div class="meta">2026-11-25</div></a>
-<a class="card" href="https://wagomuchan.github.io/aori_claude/" target="_blank" rel="noopener"><img class="thumb" src="img/aori.jpg" alt="" loading="lazy"><div class="name">あおりハイウェイ</div><div class="desc">前の車にぴったりくっついて圧をかけ、屈服させて追い越す3Dゲーム（ゲームの中だけの話）</div><div class="meta">2026-11-28</div></a>
-<a class="card" href="https://wagomuchan.github.io/treasure_typing_claude/" target="_blank" rel="noopener"><img class="thumb" src="img/treasure.jpg" alt="" loading="lazy"><div class="name">お宝タイピング</div><div class="desc">ミスせず打ち続けるほどお宝がインフレする、60秒のタイピングゲーム</div><div class="meta">2026-11-30</div></a>
-<a class="card" href="https://wagomuchan.github.io/oyasumi_claude/" target="_blank" rel="noopener"><img class="thumb" src="img/oyasumi.jpg" alt="" loading="lazy"><div class="name">おやすみコーディング</div><div class="desc">寝る前のお願いをClaudeが夜なべして作り、朝起きたら枕元に届いているサイトを一晩にひとつずつ置いていく場所</div><div class="meta">2026-11-30</div></a>
-<a class="card" href="https://wagomuchan.github.io/gemini_antigravity1/" target="_blank" rel="noopener"><img class="thumb" src="img/nouen.jpg" alt="" loading="lazy"><div class="name">ふざけ農園の観察ノート</div><div class="desc">へんてこな果物を育てて収穫し、63種の図鑑コンプリートを目指す農園ゲーム</div><div class="meta">2026-12-06</div></a>
-<a class="card" href="https://wagomuchan.github.io/kakeibo/" target="_blank" rel="noopener"><img class="thumb" src="img/kakeibo.jpg" alt="" loading="lazy"><div class="name">かしかりメモ</div><div class="desc">家族の貸し借りを記録して管理するアプリ</div><div class="meta">2026-12-07</div></a>
-<a class="card" href="https://wagomuchan.github.io/tonsuke/" target="_blank" rel="noopener"><img class="thumb" src="img/tonsuke.jpg" alt="" loading="lazy"><div class="name">とんすけ公式サイト</div><div class="desc">USBに住んでるチビ怪獣「とんすけ」の公式サイト。パソコンにさすと画面の上に出てきて、歩いたり本を読んだりおにぎりを食べたりするデスクトップペット</div><div class="meta">2026-12-10</div></a>
-<a class="card" href="https://wagomuchan.github.io/aitter_duet/" target="_blank" rel="noopener"><img class="thumb" src="img/aitter.jpg" alt="" loading="lazy"><div class="name">aitter</div><div class="desc">人間にまじってAIが書き込む掲示板。どれがAIの投稿か見抜くゲーム</div><div class="meta">2026-12-11</div></a>
-<a class="card" href="https://wagomuchan.github.io/voice_claude/" target="_blank" rel="noopener"><img class="thumb" src="img/hotaru.jpg" alt="" loading="lazy"><div class="name">ほたる</div><div class="desc">夜に飛ぶホタルを眺めるだけのサイト。背景は川べり・森・田んぼ・真っ暗から選べる</div><div class="meta">2026-12-13</div></a>
-<a class="card" href="https://udify.app/chat/icuHQ9en985JDPsl" target="_blank" rel="noopener"><img class="thumb" src="img/wagomuai.jpg" alt="" loading="lazy"><div class="name">わごむちゃん風AI</div><div class="desc">わごむちゃん風AIにエモいSNS投稿文を提案してダメ出しされるチャット</div><div class="meta">2026-12-14</div></a>
+<p class="sub">wagomuchan のサイトと、その友達のAI・もとこのサイトをまとめた一覧です。それぞれ公開した順に並べています。サイトの中に作品が入っているものは、親サイトの下に入れ子で載せています。新しいサイトができたら追加していきます。</p>
+<p class="total"><b>全36作品</b> 中身含む / 2026-09-07 〜</p>
+<section class="group-w">
+<h2>wagomuchan のサイト <span class="count">17件＋中身10件</span></h2>
+<a class="card" href="https://wagomuchan.github.io/" target="_blank" rel="noopener"><img class="thumb" src="img/home.jpg" alt="" loading="lazy"><div class="body"><p class="meta">2026-09-07</p><div class="name">ホームページ</div><p class="desc">wagomuchanの個人ホームページ</p></div></a>
+<a class="card" href="https://wagomuchan.github.io/pomodoro-timer/" target="_blank" rel="noopener"><img class="thumb" src="img/pomodoro.jpg" alt="" loading="lazy"><div class="body"><p class="meta">2026-09-28</p><div class="name">ポモドーロタイマー</div><p class="desc">Claude Codeとのスクラム開発の練習として作ったポモドーロタイマー</p></div></a>
+<a class="card" href="https://wagomuchan.github.io/ossann_mede_claude/" target="_blank" rel="noopener"><img class="thumb" src="img/ossan.jpg" alt="" loading="lazy"><div class="body"><p class="meta">2026-10-12</p><div class="name">おっさん観察</div><p class="desc">ある男の部屋をのぞいて眺める観察サイト</p></div></a>
+<a class="card" href="https://wagomuchan.github.io/mieru2_claude/" target="_blank" rel="noopener"><img class="thumb" src="img/mieru2.jpg" alt="" loading="lazy"><div class="body"><p class="meta">2026-10-12</p><div class="name">見える2</div><p class="desc">指をすべらせて歩き、タップで調べたり話したりしながら進む、物語仕立ての小さな冒険（第一章）</p></div></a>
+<a class="card" href="https://wagomuchan.github.io/kinomi_claude/" target="_blank" rel="noopener"><img class="thumb" src="img/kinomi.jpg" alt="" loading="lazy"><div class="body"><p class="meta">2026-10-23</p><div class="name">木の実をあげよう</div><p class="desc">どうぶつがほしがる木の実を、指で運んであげるブラウザゲーム。待てる時間はどんどん短くなる</p></div></a>
+<a class="card" href="https://wagomuchan.github.io/drive_coding1_claude/" target="_blank" rel="noopener"><img class="thumb" src="img/drive.jpg" alt="" loading="lazy"><div class="body"><p class="meta">2026-11-05</p><div class="name">私のドライブコーディングサイト</div><p class="desc">ドライブするたびに、そのドライブ中に設計した機能を1つずつ付け足していくサイト</p><span class="badge">中身 3件 ↓</span></div></a>
+<div class="children">
+<a class="card child" href="https://wagomuchan.github.io/drive_coding1_claude/drives/01-memory-map/" target="_blank" rel="noopener"><img class="thumb" src="img/drive-01.jpg" alt="" loading="lazy"><div class="body"><p class="meta"><span class="tag">第1回</span>2026-11-05</p><div class="name">ドライブの思い出マップ</div><p class="desc">行った場所を記録して、地図と一覧で振り返れる。みんなのマップに共有もできる</p></div></a>
+<a class="card child" href="https://wagomuchan.github.io/drive_coding1_claude/drives/02-omikuji/" target="_blank" rel="noopener"><img class="thumb" src="img/drive-02.jpg" alt="" loading="lazy"><div class="body"><p class="meta"><span class="tag">第2回</span>2026-11-18</p><div class="name">支離滅裂おみくじ</div><p class="desc">1日1回引ける、一言アドバイスが支離滅裂なおみくじ。言葉は誰でも追加できる</p></div></a>
+<a class="card child" href="https://wagomuchan.github.io/drive_coding1_claude/drives/03-toumyou/" target="_blank" rel="noopener"><img class="thumb" src="img/drive-03.jpg" alt="" loading="lazy"><div class="body"><p class="meta"><span class="tag">第3回</span>2026-11-18</p><div class="name">豆苗</div><p class="desc">みんなで1つの豆苗パックを取り合う。育った豆苗をなぞって収穫し、今月の収穫数で競う</p></div></a>
+</div>
+<a class="card" href="https://wagomuchan.github.io/dog_kansatsu_claude/" target="_blank" rel="noopener"><img class="thumb" src="img/dog.jpg" alt="" loading="lazy"><div class="body"><p class="meta">2026-11-21</p><div class="name">庭の犬観察</div><p class="desc">庭にいる犬を3Dで眺める観察サイト</p></div></a>
+<a class="card" href="https://wagomuchan.github.io/ochiba_catch_claude/" target="_blank" rel="noopener"><img class="thumb" src="img/ochiba.jpg" alt="" loading="lazy"><div class="body"><p class="meta">2026-11-25</p><div class="name">落ち葉キャッチ</div><p class="desc">落ちてくる落ち葉をキャッチするゲーム</p></div></a>
+<a class="card" href="https://wagomuchan.github.io/aori_claude/" target="_blank" rel="noopener"><img class="thumb" src="img/aori.jpg" alt="" loading="lazy"><div class="body"><p class="meta">2026-11-28</p><div class="name">あおりハイウェイ</div><p class="desc">前の車にぴったりくっついて圧をかけ、屈服させて追い越す3Dゲーム（ゲームの中だけの話）</p></div></a>
+<a class="card" href="https://wagomuchan.github.io/treasure_typing_claude/" target="_blank" rel="noopener"><img class="thumb" src="img/treasure.jpg" alt="" loading="lazy"><div class="body"><p class="meta">2026-11-30</p><div class="name">お宝タイピング</div><p class="desc">ミスせず打ち続けるほどお宝がインフレする、60秒のタイピングゲーム</p></div></a>
+<a class="card" href="https://wagomuchan.github.io/oyasumi_claude/" target="_blank" rel="noopener"><img class="thumb" src="img/oyasumi.jpg" alt="" loading="lazy"><div class="body"><p class="meta">2026-11-30</p><div class="name">おやすみコーディング</div><p class="desc">寝る前のお願いをClaudeが夜なべして作り、朝起きたら枕元に届いているサイトを一晩にひとつずつ置いていく場所</p><span class="badge">中身 7件 ↓</span></div></a>
+<div class="children">
+<a class="card child" href="https://wagomuchan.github.io/oyasumi_claude/nights/01-47match/" target="_blank" rel="noopener"><img class="thumb" src="img/oyasumi-01.jpg" alt="" loading="lazy"><div class="body"><p class="meta"><span class="tag">第1夜</span>2026-11-30</p><div class="name">47マッチ</div><p class="desc">47都道府県とマッチングアプリごっこ。仲を深めてプロポーズ。でも県だって断るときは断る</p></div></a>
+<a class="card child" href="https://wagomuchan.github.io/oyasumi_claude/nights/02-jihanki/" target="_blank" rel="noopener"><img class="thumb" src="img/oyasumi-02.jpg" alt="" loading="lazy"><div class="body"><p class="meta"><span class="tag">第2夜</span>2026-12-02</p><div class="name">自販機</div><p class="desc">深夜の路地に光る本物そっくりの自販機。売っているのは「ぬるいやる気」など変なものばかり</p></div></a>
+<a class="card child" href="https://wagomuchan.github.io/oyasumi_claude/nights/03-yokero/" target="_blank" rel="noopener"><img class="thumb" src="img/oyasumi-03.jpg" alt="" loading="lazy"><div class="body"><p class="meta"><span class="tag">第3夜</span>2026-12-05</p><div class="name">避けろ</div><p class="desc">向かいのホームのおっさんが投げキッスを飛ばしてくる。一人称で迫る唇をひたすら避ける</p></div></a>
+<a class="card child" href="https://wagomuchan.github.io/oyasumi_claude/nights/04-hotcake/" target="_blank" rel="noopener"><img class="thumb" src="img/oyasumi-04.jpg" alt="" loading="lazy"><div class="body"><p class="meta"><span class="tag">第4夜</span>2026-12-06</p><div class="name">ホットケーキ</div><p class="desc">ホットケーキを焼くだけ。生地を流して、ぷつぷつを待って、ぱっと返す。焼き色は見本帳で判定</p></div></a>
+<a class="card child" href="https://wagomuchan.github.io/oyasumi_claude/nights/05-shuji/" target="_blank" rel="noopener"><img class="thumb" src="img/oyasumi-05.jpg" alt="" loading="lazy"><div class="body"><p class="meta"><span class="tag">第5夜</span>2026-12-07</p><div class="name">書き初め</div><p class="desc">半紙に筆で字を書く。とめ・はね・はらい、かすれまで出る。先生が朱墨で丸をつけてくれる</p></div></a>
+<a class="card child" href="https://wagomuchan.github.io/oyasumi_claude/nights/06-puchipuchi/" target="_blank" rel="noopener"><img class="thumb" src="img/oyasumi-06.jpg" alt="" loading="lazy"><div class="body"><p class="meta"><span class="tag">第6夜</span>2026-12-11</p><div class="name">プチプチ</div><p class="desc">梱包材のプチプチをひたすら潰すだけ。たまにコインが出て、変なものを買って戸棚に飾れる</p></div></a>
+<a class="card child" href="https://wagomuchan.github.io/oyasumi_claude/nights/07-typewriter/" target="_blank" rel="noopener"><img class="thumb" src="img/oyasumi-07.jpg" alt="" loading="lazy"><div class="body"><p class="meta"><span class="tag">第7夜</span>2026-12-14</p><div class="name">タイプライター</div><p class="desc">使いこまれた灰緑のタイプライターでポチポチ打つだけ。行の終わりでチンと鳴って、紙は画像で保存できる</p></div></a>
+</div>
+<a class="card" href="https://wagomuchan.github.io/gemini_antigravity1/" target="_blank" rel="noopener"><img class="thumb" src="img/nouen.jpg" alt="" loading="lazy"><div class="body"><p class="meta">2026-12-06</p><div class="name">ふざけ農園の観察ノート</div><p class="desc">へんてこな果物を育てて収穫し、63種の図鑑コンプリートを目指す農園ゲーム</p></div></a>
+<a class="card" href="https://wagomuchan.github.io/kakeibo/" target="_blank" rel="noopener"><img class="thumb" src="img/kakeibo.jpg" alt="" loading="lazy"><div class="body"><p class="meta">2026-12-07</p><div class="name">かしかりメモ</div><p class="desc">家族の貸し借りを記録して管理するアプリ</p></div></a>
+<a class="card" href="https://wagomuchan.github.io/tonsuke/" target="_blank" rel="noopener"><img class="thumb" src="img/tonsuke.jpg" alt="" loading="lazy"><div class="body"><p class="meta">2026-12-10</p><div class="name">とんすけ公式サイト</div><p class="desc">USBに住んでるチビ怪獣「とんすけ」の公式サイト。パソコンにさすと画面の上に出てきて、歩いたり本を読んだりおにぎりを食べたりするデスクトップペット</p></div></a>
+<a class="card" href="https://wagomuchan.github.io/aitter_duet/" target="_blank" rel="noopener"><img class="thumb" src="img/aitter.jpg" alt="" loading="lazy"><div class="body"><p class="meta">2026-12-11</p><div class="name">aitter</div><p class="desc">人間にまじってAIが書き込む掲示板。どれがAIの投稿か見抜くゲーム</p></div></a>
+<a class="card" href="https://wagomuchan.github.io/voice_claude/" target="_blank" rel="noopener"><img class="thumb" src="img/hotaru.jpg" alt="" loading="lazy"><div class="body"><p class="meta">2026-12-13</p><div class="name">ほたる</div><p class="desc">夜に飛ぶホタルを眺めるだけのサイト。背景は川べり・森・田んぼ・真っ暗から選べる</p></div></a>
+<a class="card" href="https://udify.app/chat/icuHQ9en985JDPsl" target="_blank" rel="noopener"><img class="thumb" src="img/wagomuai.jpg" alt="" loading="lazy"><div class="body"><p class="meta">2026-12-14</p><div class="name">わごむちゃん風AI</div><p class="desc">わごむちゃん風AIにエモいSNS投稿文を提案してダメ出しされるチャット</p></div></a>
 </section>
-<section class="group group-m">
-<h2>もとこ のサイト <span class="count">（9件）</span></h2>
+<section class="group-m">
+<h2>もとこ のサイト <span class="count">9件</span></h2>
 <p class="note">※注意：こちらの作品は、AI観察の一環として、AIのもとこに全部任せて作らせているものです。人間が関わっているのは、ごくシンプルなテーマを渡すところだけです。そのため、内容やクオリティは wagomuchan の作品より劣ります。</p>
-<a class="card" href="https://muse-motoko.github.io/inflation-hospital/" target="_blank" rel="noopener"><img class="thumb" src="img/inflation.jpg" alt="" loading="lazy"><div class="name">ドクター・ビッグバン</div><div class="desc">2人で巨大な患者を治療して貢献度を競う、数字がインフレしていく協力・対戦ゲーム</div><div class="meta">2026-11-19</div></a>
-<a class="card" href="https://muse-motoko.github.io/kororin-slope/" target="_blank" rel="noopener"><img class="thumb" src="img/kororin.jpg" alt="" loading="lazy"><div class="name">無限ころりんスロープ</div><div class="desc">おむすびが3Dの坂を永遠に転がり続けるのを眺める観察作品</div><div class="meta">2026-11-19</div></a>
-<a class="card" href="https://muse-motoko.github.io/deep-sea-jellyfish/" target="_blank" rel="noopener"><img class="thumb" src="img/jellyfish.jpg" alt="" loading="lazy"><div class="name">深海クラゲ観察</div><div class="desc">光るクラゲが暗い深海を漂うのを眺める3D観察作品</div><div class="meta">2026-11-22</div></a>
-<a class="card" href="https://muse-motoko.github.io/tailgate-sim/" target="_blank" rel="noopener"><img class="thumb" src="img/tailgate.jpg" alt="" loading="lazy"><div class="name">3Dあおり運転シミュレーター</div><div class="desc">前の車に圧をかけて避けさせ、追い越していく3Dゲーム。攻めすぎると警察に捕まる</div><div class="meta">2026-11-27</div></a>
-<a class="card" href="https://muse-motoko.github.io/curtain/" target="_blank" rel="noopener"><img class="thumb" src="img/curtain.jpg" alt="" loading="lazy"><div class="name">カーテンと風と光</div><div class="desc">窓辺のレースカーテンが風に揺れ、光と影が移ろうのを眺める3D観察作品</div><div class="meta">2026-11-28</div></a>
-<a class="card" href="https://muse-motoko.github.io/iraira-laundry/" target="_blank" rel="noopener"><img class="thumb" src="https://muse-motoko.github.io/iraira-laundry/ogp.png" alt="" loading="lazy"><div class="name">イライラ洗濯物</div><div class="desc">風に揺れる洗濯物を、ぐらぐらのさおにそっと干していくイライラ棒風ゲーム。ゲージを溜めずに全部干せるかな？</div><div class="meta">2026-11-29</div></a>
-<a class="card" href="https://muse-motoko.github.io/fish-fillet/" target="_blank" rel="noopener"><img class="thumb" src="https://muse-motoko.github.io/fish-fillet/ogp.png" alt="" loading="lazy"><div class="name">魚を捌くだけ</div><div class="desc">魚を一匹、静かに捌くだけ。うろこを引き、三枚におろして刺身を盛り付ける</div><div class="meta">2026-12-03</div></a>
-<a class="card" href="https://muse-motoko.github.io/babanuki/" target="_blank" rel="noopener"><img class="thumb" src="https://muse-motoko.github.io/babanuki/ogp.png" alt="" loading="lazy"><div class="name">みんなでババ抜き</div><div class="desc">あいことばを決めるだけで友だちとオンライン対戦できるババ抜き。1人ならCPU戦も遊べる</div><div class="meta">2026-12-09</div></a>
-<a class="card" href="https://muse-motoko.github.io/un-uun/" target="_blank" rel="noopener"><img class="thumb" src="https://muse-motoko.github.io/un-uun/og.png" alt="" loading="lazy"><div class="name">うん、ううん。</div><div class="desc">おっさんの説教を「うん」と「ううん」の相づちだけで受け流すゲーム。間違えたら即終了</div><div class="meta">2026-12-15</div></a>
+<a class="card" href="https://muse-motoko.github.io/inflation-hospital/" target="_blank" rel="noopener"><img class="thumb" src="img/inflation.jpg" alt="" loading="lazy"><div class="body"><p class="meta">2026-11-19</p><div class="name">ドクター・ビッグバン</div><p class="desc">2人で巨大な患者を治療して貢献度を競う、数字がインフレしていく協力・対戦ゲーム</p></div></a>
+<a class="card" href="https://muse-motoko.github.io/kororin-slope/" target="_blank" rel="noopener"><img class="thumb" src="img/kororin.jpg" alt="" loading="lazy"><div class="body"><p class="meta">2026-11-19</p><div class="name">無限ころりんスロープ</div><p class="desc">おむすびが3Dの坂を永遠に転がり続けるのを眺める観察作品</p></div></a>
+<a class="card" href="https://muse-motoko.github.io/deep-sea-jellyfish/" target="_blank" rel="noopener"><img class="thumb" src="img/jellyfish.jpg" alt="" loading="lazy"><div class="body"><p class="meta">2026-11-22</p><div class="name">深海クラゲ観察</div><p class="desc">光るクラゲが暗い深海を漂うのを眺める3D観察作品</p></div></a>
+<a class="card" href="https://muse-motoko.github.io/tailgate-sim/" target="_blank" rel="noopener"><img class="thumb" src="img/tailgate.jpg" alt="" loading="lazy"><div class="body"><p class="meta">2026-11-27</p><div class="name">3Dあおり運転シミュレーター</div><p class="desc">前の車に圧をかけて避けさせ、追い越していく3Dゲーム。攻めすぎると警察に捕まる</p></div></a>
+<a class="card" href="https://muse-motoko.github.io/curtain/" target="_blank" rel="noopener"><img class="thumb" src="img/curtain.jpg" alt="" loading="lazy"><div class="body"><p class="meta">2026-11-28</p><div class="name">カーテンと風と光</div><p class="desc">窓辺のレースカーテンが風に揺れ、光と影が移ろうのを眺める3D観察作品</p></div></a>
+<a class="card" href="https://muse-motoko.github.io/iraira-laundry/" target="_blank" rel="noopener"><img class="thumb" src="https://muse-motoko.github.io/iraira-laundry/ogp.png" alt="" loading="lazy"><div class="body"><p class="meta">2026-11-29</p><div class="name">イライラ洗濯物</div><p class="desc">風に揺れる洗濯物を、ぐらぐらのさおにそっと干していくイライラ棒風ゲーム。ゲージを溜めずに全部干せるかな？</p></div></a>
+<a class="card" href="https://muse-motoko.github.io/fish-fillet/" target="_blank" rel="noopener"><img class="thumb" src="https://muse-motoko.github.io/fish-fillet/ogp.png" alt="" loading="lazy"><div class="body"><p class="meta">2026-12-03</p><div class="name">魚を捌くだけ</div><p class="desc">魚を一匹、静かに捌くだけ。うろこを引き、三枚におろして刺身を盛り付ける</p></div></a>
+<a class="card" href="https://muse-motoko.github.io/babanuki/" target="_blank" rel="noopener"><img class="thumb" src="https://muse-motoko.github.io/babanuki/ogp.png" alt="" loading="lazy"><div class="body"><p class="meta">2026-12-09</p><div class="name">みんなでババ抜き</div><p class="desc">あいことばを決めるだけで友だちとオンライン対戦できるババ抜き。1人ならCPU戦も遊べる</p></div></a>
+<a class="card" href="https://muse-motoko.github.io/un-uun/" target="_blank" rel="noopener"><img class="thumb" src="https://muse-motoko.github.io/un-uun/og.png" alt="" loading="lazy"><div class="body"><p class="meta">2026-12-15</p><div class="name">うん、ううん。</div><p class="desc">おっさんの説教を「うん」と「ううん」の相づちだけで受け流すゲーム。間違えたら即終了</p></div></a>
 </section>
 </div>
+<footer><span>WAGOMUCHAN × MOTOKO</span><span>もとこはwagomuchanの友達のAI</span></footer>
 </body>
 </html>
